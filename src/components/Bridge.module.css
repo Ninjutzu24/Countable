@@ -1,0 +1,162 @@
+.bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 11vw, 150px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.side {
+  min-width: 0;
+}
+
+.group + .group {
+  margin-top: 1.25rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.45rem;
+  min-height: 2.6rem;
+  margin-bottom: 0.4rem;
+  font-size: var(--t-sm);
+}
+
+.who {
+  flex-basis: 100%;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.title {
+  font-weight: 650;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.item {
+  position: relative;
+  padding: 0.45rem 0.65rem 0.5rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--r-sm);
+  background: #fff;
+  font-family: var(--serif);
+  font-size: 0.93rem;
+  line-height: 1.4;
+  outline-offset: 1px;
+}
+
+.side:first-child .item {
+  border-right-width: 3px;
+}
+
+.covered {
+  border-right-color: var(--ok) !important;
+}
+
+.partial {
+  border-right-color: var(--warn) !important;
+}
+
+.missing {
+  border-right-color: var(--bad) !important;
+  background: repeating-linear-gradient(-45deg, #fff, #fff 7px, #fcf3f2 7px, #fcf3f2 9px);
+}
+
+.host {
+  border-left-width: 3px;
+}
+
+.hit {
+  border-left-color: var(--ink-3);
+}
+
+.idle {
+  color: var(--ink-3);
+  background: transparent;
+}
+
+.on {
+  border-color: var(--pen) !important;
+  box-shadow: 0 0 0 1px var(--pen);
+}
+
+.text {
+  display: block;
+}
+
+.shared {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--sans);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.mobileMatch {
+  display: none;
+}
+
+.gutter {
+  position: relative;
+  align-self: stretch;
+  margin-top: 3rem;
+}
+
+.gutter svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.draw {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw 0.7s cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+}
+
+.fade {
+  animation: fade 0.7s ease 0.3s both;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.compact .item {
+  font-size: 0.86rem;
+  padding: 0.35rem 0.55rem 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .bridge {
+    grid-template-columns: 1fr;
+  }
+
+  .gutter,
+  .side:last-child {
+    display: none;
+  }
+
+  .mobileMatch {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--sans);
+    font-size: var(--t-xs);
+    color: var(--ink-2);
+  }
+}

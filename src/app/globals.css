@@ -1,0 +1,482 @@
+/*
+ * CreditBridge visual system.
+ * The paperwork of an exchange: a grey-green form, navy ink, the blue of the pen that signs
+ * the Learning Agreement, and three stamp colours for the verdicts.
+ */
+:root {
+  --paper: #eef1ec;
+  --sheet: #fafbf8;
+  --ink: #16212c;
+  --ink-2: #4b5662;
+  --ink-3: #737d86;
+  --rule: #c8d0ca;
+  --rule-soft: #dde3de;
+  --pen: #2343b0;
+  --pen-deep: #172f86;
+  --pen-soft: #e2e7f7;
+  --ok: #1d7555;
+  --ok-soft: #dbeee4;
+  --warn: #9a6210;
+  --warn-soft: #f4e8cf;
+  --bad: #ad2a20;
+  --bad-soft: #f6dedb;
+
+  --sans: 'Public Sans Variable', 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Type scale: 1.2 ratio from a 16px base. */
+  --t-xs: 0.78rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.2rem;
+  --t-xl: 1.44rem;
+  --t-2xl: 1.95rem;
+  --t-3xl: clamp(2.2rem, 4.6vw, 3.4rem);
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --space: clamp(1rem, 2.5vw, 1.5rem);
+  --measure: 72ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  font-feature-settings: 'tnum' 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--pen-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: var(--serif);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.faint {
+  color: var(--ink-3);
+}
+
+.small {
+  font-size: var(--t-sm);
+}
+
+.xs {
+  font-size: var(--t-xs);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Page frame ─────────────────────────────────────────────── */
+
+.frame {
+  width: min(1180px, 100% - 2 * var(--space));
+  margin-inline: auto;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.015em;
+}
+
+.wordmark:hover {
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  font-size: var(--t-sm);
+}
+
+.nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 4rem;
+  padding-block: 2rem 3rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+/* ── Controls ───────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--pen);
+  border-color: var(--pen);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--pen-deep);
+  border-color: var(--pen-deep);
+  color: #fff;
+}
+
+.btn-quiet {
+  white-space: normal;
+  text-align: left;
+  border-color: transparent;
+  background: transparent;
+  color: var(--pen);
+  padding-inline: 0.5rem;
+}
+
+.btn-quiet:hover {
+  background: var(--pen-soft);
+  color: var(--pen-deep);
+}
+
+.btn-danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--bad);
+}
+
+.btn-danger:hover {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  font-size: var(--t-xs);
+}
+
+label.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+label.field .hint {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+textarea,
+select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-bottom-color: var(--ink-3);
+  border-radius: var(--r-sm);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-md);
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+  font-family: var(--serif);
+  line-height: 1.55;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--pen);
+  outline-offset: 0;
+  border-color: var(--pen);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--pen);
+}
+
+/* ── Notices ───────────────────────────────────────────────── */
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--pen);
+  background: var(--pen-soft);
+  font-size: var(--t-sm);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.notice-warn {
+  border-left-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.notice-bad {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.notice-ok {
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+/* ── Stamps: the verdict on a mapping ─────────────────────────── */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.55rem 0.18rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--sheet), inset 0 0 0 3px currentColor;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+  background: var(--sheet);
+}
+
+.stamp-low {
+  color: var(--ok);
+}
+
+.stamp-medium {
+  color: var(--warn);
+}
+
+.stamp-high {
+  color: var(--bad);
+}
+
+.stamp-none {
+  color: var(--ink-3);
+}
+
+/* ── Sheets: the surfaces that hold documents ─────────────────── */
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem 0.7rem;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--pen);
+}
+
+.tab .step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.7rem;
+}
+
+.tab[aria-selected='true'] .step {
+  background: var(--pen);
+  border-color: var(--pen);
+  color: #fff;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  .no-print,
+  .topbar,
+  .footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .sheet {
+    border: 0;
+  }
+}
