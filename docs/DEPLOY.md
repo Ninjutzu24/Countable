@@ -1,4 +1,4 @@
-# Deploying CreditBridge with the Amplify skill
+# Deploying Countable with the Amplify skill
 
 The hackathon requires proof that the **aws-amplify skill from the Agent Toolkit for AWS** was installed and used to build the app. Do every step below through your coding agent (Claude Code, Kiro, Codex or Cursor) with the skill installed, and save the evidence in `docs/agent-toolkit-proof/` as you go.
 

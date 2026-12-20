@@ -1,13 +1,13 @@
-# CreditBridge
+# Countable
 
-**Will your Erasmus courses count back home?** CreditBridge compares the courses you plan to take abroad with the ones they must replace at home, learning outcome by learning outcome, before you sign the Learning Agreement.
+**Will your Erasmus courses count back home?** Countable compares the courses you plan to take abroad with the ones they must replace at home, learning outcome by learning outcome, before you sign the Learning Agreement.
 
-- **Live app:** https://creditbridge.amplify.app (production, AWS Amplify Gen 3, eu-west-1)
+- **Live app:** https://countable.amplify.app (production, AWS Amplify Gen 3, eu-west-1)
 - **Demo video:** _add the link here_
 - **Article:** _add the Builder Center link here_
 - Built for the AWS **Amplify Your Ideas** hackathon, category `#social-good`, on **AWS Amplify Gen 3** with the **aws-amplify skill** from the Agent Toolkit for AWS ([proof](docs/agent-toolkit-proof/)).
 
-![The outcome bridge](docs/screenshots/bridge.png)
+![The outcome map](docs/screenshots/bridge.png)
 
 ## The problem
 
@@ -15,12 +15,12 @@ Every Erasmus+ student signs a Learning Agreement: the courses they will take ab
 
 The Erasmus Student Network has measured the result for years. In its 2010 survey of almost 9,000 students, about one in five had to retake courses or exams after returning ([Times Higher Education](https://www.timeshighereducation.com/news/its-better-to-travel-but-erasmus-credits-can-get-lost-in-translation/417775.article)); its PRIME research found that only 66% of students with a valid Learning Agreement had their studies fully recognised ([ESN](https://esn.org/node/111)). In 2023 ESN was still asking for automatic recognition across Europe ([policy brief](https://www.esn.org/sites/default/files/news/automatic_mutual_recognition_of_learning_periods_abroad.pdf)).
 
-Most of these failures are visible in the syllabi before departure. CreditBridge makes them visible.
+Most of these failures are visible in the syllabi before departure. Countable makes them visible.
 
 ## What it does
 
 1. **Courses.** Paste the syllabus of each home course and each host course, in Romanian, Italian, Spanish, French, German or English. Exam rules and book lists are skipped automatically.
-2. **Matches.** For every home course, the planner proposes the host course, or pair of host courses, that covers it best, and shows the **outcome bridge**: each home learning outcome linked to the host outcome that covers it, or marked as missing. Every match gets a verdict (likely recognised, needs a closer look, at risk) with plain reasons: outcomes not covered, credit gaps, level gaps.
+2. **Matches.** For every home course, the planner proposes the host course, or pair of host courses, that covers it best, and shows the **outcome map**: each home learning outcome linked to the host outcome that covers it, or marked as missing. Every match gets a verdict (likely recognised, needs a closer look, at risk) with plain reasons: outcomes not covered, credit gaps, level gaps.
 3. **Trade-offs.** The planner chooses the combination that recognises the most home credits within your ECTS limit abroad, never using one host course twice, and tells you what it had to leave out and why ("over your 36 ECTS limit", "already used for Databases"), with one-click fixes. You can override any match; the rest is re-planned around your choice.
 4. **Learning Agreement.** Tables A and B in the shape of the Online Learning Agreement, ready to copy, plus an evidence appendix to print or save as PDF.
 5. **Coordinator review.** A private link lets the coordinator read the plan and approve each match or ask for changes, without an account. The student sees every decision next to the course.

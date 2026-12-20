@@ -36,7 +36,7 @@ export interface Review {
   created_at: string
 }
 
-const GUEST_KEY = 'creditbridge.guest.v1'
+const GUEST_KEY = 'countable.guest.v1'
 
 export function newId(prefix = 'c'): string {
   const a = new Uint8Array(6)

@@ -9,8 +9,8 @@ export function Mark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
       <rect width="32" height="32" rx="7" fill="var(--pen)" />
-      <path d="M5 22c4-9 18-9 22 0" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M8 17.4V24M16 14.6V24M24 17.4V24" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M8 9v14M12.5 9v14M17 9v14M21.5 9v14" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M5.5 20.5 26.5 11" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   )
 }
@@ -35,7 +35,7 @@ export function Header() {
       <header className="topbar no-print">
         <div className="frame topbar-inner">
           <span className="wordmark">
-            <Mark /> CreditBridge
+            <Mark /> Countable
           </span>
           <span className="small muted">Coordinator review</span>
         </div>
@@ -53,7 +53,7 @@ export function Header() {
     <header className="topbar no-print">
       <div className="frame topbar-inner">
         <Link href="/" className="wordmark">
-          <Mark /> CreditBridge
+          <Mark /> Countable
         </Link>
         <nav className="nav" aria-label="Main">
           <Link href="/plans" aria-current={path === '/plans' ? 'page' : undefined}>

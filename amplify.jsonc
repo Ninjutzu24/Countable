@@ -1,7 +1,7 @@
 {
   // AWS Amplify Gen 3 app configuration. Commit this file.
   // Environment variables and secrets are NOT set here: use `aws amplifygen3 var set`.
-  "name": "creditbridge",
+  "name": "countable",
   "env": {
     "preview": {},
     "production": {}
@@ -13,7 +13,7 @@
   },
   "backend": {
     "auth": {
-      "appName": "CreditBridge",
+      "appName": "Countable",
       "emailAndPassword": {
         "enabled": true,
         "minPasswordLength": 8

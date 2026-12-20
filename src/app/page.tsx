@@ -9,7 +9,7 @@ export default function Home() {
         <div className={styles.pitch}>
           <h1 className={styles.h1}>Will your Erasmus courses count back home?</h1>
           <p className={styles.lede}>
-            Paste the course descriptions from both universities. CreditBridge lines up their learning outcomes, shows which
+            Paste the course descriptions from both universities. Countable lines up their learning outcomes, shows which
             courses are likely to be recognised and what is missing, and drafts the Learning Agreement for your coordinator.
           </p>
           <div className={styles.actions}>
@@ -46,7 +46,7 @@ export default function Home() {
           </p>
           <p>
             Most of these failures are visible in the syllabi before departure. A course called Compilers can teach finite
-            automata and skip Turing machines. CreditBridge reads both syllabi, in their own languages, and shows you that gap
+            automata and skip Turing machines. Countable reads both syllabi, in their own languages, and shows you that gap
             while you can still choose another course.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function Home() {
             </p>
           </li>
           <li>
-            <h3>Read the bridge</h3>
+            <h3>Read the outcome map</h3>
             <p>
               Each home learning outcome is linked to the host outcome that covers it, or marked as missing. The planner picks
               the combination that recognises the most credits within your ECTS limit, and tells you what it had to leave out.

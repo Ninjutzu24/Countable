@@ -23,7 +23,7 @@ export function SignInForm() {
       <div className="frame" style={{ paddingBlock: '3rem', maxWidth: 560 }}>
         <h1 style={{ marginBottom: '1rem' }}>Accounts are off on this deployment</h1>
         <p className="muted">
-          This copy of CreditBridge runs without a backend. Your plan still works and stays in this browser.{' '}
+          This copy of Countable runs without a backend. Your plan still works and stays in this browser.{' '}
           <Link href="/plan">Go to your plan</Link>.
         </p>
       </div>

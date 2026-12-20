@@ -1,6 +1,6 @@
-# CreditBridge: know whether your Erasmus courses will count, before you sign
+# Countable: know whether your Erasmus courses will count, before you sign
 
-**Category:** #social-good · **Live app:** https://creditbridge.amplify.app · **Code:** https://github.com/Ninjutzu24/Creditbridge · **Video:** [YouTube URL]
+**Category:** #social-good · **Live app:** https://countable.amplify.app · **Code:** https://github.com/Ninjutzu24/Countable · **Video:** [YouTube URL]
 
 ## The problem
 
@@ -12,9 +12,9 @@ The fix is not more paperwork. Students need to see, before they sign, which lea
 
 ## What I built
 
-CreditBridge reads the syllabi from both universities, in their own languages (English, Italian, Romanian, Spanish, French and German), and lines up their learning outcomes. For each home course it draws an "outcome bridge": every learning outcome is linked to the host outcome that covers it, or marked as missing. Each match gets a verdict ("likely recognised", "needs a closer look" or "at risk") with plain reasons.
+Countable reads the syllabi from both universities, in their own languages (English, Italian, Romanian, Spanish, French and German), and lines up their learning outcomes. For each home course it draws an "outcome map": every learning outcome is linked to the host outcome that covers it, or marked as missing. Each match gets a verdict ("likely recognised", "needs a closer look" or "at risk") with plain reasons.
 
-A planner then picks the combination of host courses that recognises the most home credits within your ECTS limit, and tells you what it had to leave out and why. You can pin a course you really want, or mark a course as full, and the rest of the plan adjusts around it. When the plan is ready, CreditBridge drafts Tables A and B of the Online Learning Agreement with an evidence appendix. It also gives you a private link where your coordinator approves each match or asks for changes, without creating an account.
+A planner then picks the combination of host courses that recognises the most home credits within your ECTS limit, and tells you what it had to leave out and why. You can pin a course you really want, or mark a course as full, and the rest of the plan adjusts around it. When the plan is ready, Countable drafts Tables A and B of the Online Learning Agreement with an evidence appendix. It also gives you a private link where your coordinator approves each match or asks for changes, without creating an account.
 
 You can use it as a guest, with everything stored in your browser, or sign in to keep your plans in the cloud and share them.
 
@@ -32,7 +32,7 @@ The skill's backend references were the most useful resource. They explain that 
 
 ## What I learned, and what I would do differently
 
-- **Deterministic first, AI second.** The matching engine runs in the browser with no AI, so the app keeps working when the model is unavailable. That turned out to matter: my new AWS account started with Bedrock quotas set to zero, and while AWS Support fixes it, CreditBridge still does everything except the AI extras. AI is used only where it adds the most: turning a messy syllabus into clean outcomes, and drafting the justification for the coordinator.
+- **Deterministic first, AI second.** The matching engine runs in the browser with no AI, so the app keeps working when the model is unavailable. That turned out to matter: my new AWS account started with Bedrock quotas set to zero, and while AWS Support fixes it, Countable still does everything except the AI extras. AI is used only where it adds the most: turning a messy syllabus into clean outcomes, and drafting the justification for the coordinator.
 - **Plan for the free plan.** A backend nobody uses for seven days is paused, so a small scheduled health check keeps it awake through judging.
 - **What I would do differently:** start with real syllabi from five partner universities and talk to an international office before building the coordinator view. The coordinator is the person who has to trust the evidence, and I designed that screen from the student's side.
 
@@ -46,7 +46,7 @@ If you are going on Erasmus, try it with your own syllabi before you sign. If yo
 
 ## Links
 
-- Live app: https://creditbridge.amplify.app
-- Code (MIT licence): https://github.com/Ninjutzu24/Creditbridge
+- Live app: https://countable.amplify.app
+- Code (MIT licence): https://github.com/Ninjutzu24/Countable
 - Demo video: [YouTube URL]
 - Category: #social-good

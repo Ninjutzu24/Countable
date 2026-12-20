@@ -161,7 +161,7 @@ export function AgreementTab({ plan, result, reviews }: { plan: PlanDoc; result:
           })}
         </section>
         <p className="xs faint">
-          Prepared with CreditBridge. Outcome matching is automatic and based on the syllabi as entered; the sending
+          Prepared with Countable. Outcome matching is automatic and based on the syllabi as entered; the sending
           institution decides recognition.
         </p>
       </article>

@@ -20,7 +20,7 @@ interface Shared {
   reviews: Review[]
 }
 
-const NAME_KEY = 'creditbridge.reviewer'
+const NAME_KEY = 'countable.reviewer'
 
 export default function ReviewPage() {
   const { token } = useParams<{ token: string }>()

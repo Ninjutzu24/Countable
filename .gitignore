@@ -17,3 +17,4 @@ amplify.local.json
 coverage/
 
 /amplify.local.json
+node_modules

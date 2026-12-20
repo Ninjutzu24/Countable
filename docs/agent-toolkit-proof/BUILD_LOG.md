@@ -1,6 +1,6 @@
 # Build log
 
-How CreditBridge was built, and where the aws-amplify skill was used. The agent was Claude Code
+How Countable was built, and where the aws-amplify skill was used. The agent was Claude Code
 (Opus 5.5) on Windows, with the aws-amplify skill (v3) installed through the AWS Agent Toolkit.
 
 | Date | Step | Tool | Evidence |
