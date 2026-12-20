@@ -1,6 +1,6 @@
 # Countable: know whether your Erasmus courses will count, before you sign
 
-**Category:** #social-good · **Live app:** https://countable.amplify.app · **Code:** https://github.com/Ninjutzu24/Countable · **Video:** [YouTube URL]
+**Category:** #social-good · **Live app:** https://countable.amplify.app · **Code:** https://github.com/Ninjutzu24/Countable · **Video:** https://youtu.be/1eaUNlWWNk4
 
 ## The problem
 
@@ -48,5 +48,5 @@ If you are going on Erasmus, try it with your own syllabi before you sign. If yo
 
 - Live app: https://countable.amplify.app
 - Code (MIT licence): https://github.com/Ninjutzu24/Countable
-- Demo video: [YouTube URL]
+- Demo video: https://youtu.be/1eaUNlWWNk4
 - Category: #social-good
