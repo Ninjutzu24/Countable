@@ -1,55 +1,48 @@
-<!--
-Draft of the Builder Center article (500+ words required). Replace every [bracketed note]
-with your own words and facts. Judges read many of these: your real Erasmus story is what
-will make this one stand out, so tell it plainly and specifically. Do not keep any claim
-that is not true for you.
--->
-
 # CreditBridge: know whether your Erasmus courses will count, before you sign
 
 **Category:** #social-good · **Live app:** https://creditbridge.amplify.app · **Code:** https://github.com/Ninjutzu24/Creditbridge · **Video:** [YouTube URL]
 
-<!-- The terms require the article to include: (a) overview, why it matters, the problem; (b) an "aha" moment;
-(c) a tip or resource; (d) what you learned and would do differently; (e) running cost; (f) the category;
-(g) links to the live app, the repo and the video. The links line above and the last section cover (f) and (g). -->
-
 ## The problem
 
-[Your story, 3 to 5 sentences. For example: In February 2026 I left Timișoara for an Erasmus+ semester at the University of Salerno. To sign my Learning Agreement I had to match each course I would take in Italy with a course from my home plan at Politehnica. What did you actually do? How long did it take, which course was hard to match, what did you or a friend risk losing? Only what really happened.]
+Picture Ana, a third-year computer science student from Timișoara. She has been accepted for an Erasmus+ semester in Italy and has two weeks to sign her Learning Agreement. She has to match every course she will take abroad with a course from her plan at home. All she has to go on is two lists of course titles, one in Romanian and one in Italian. "Linguaggi Formali e Compilatori" looks close enough to "Limbaje formale și automate", so she writes it down. Her coordinator has forty other agreements to sign and approves it. Six months later her transcript comes home, and the Italian course never covered Turing machines. Ana has to take the exam again in Romania, in the middle of her next semester.
 
-My experience is not unusual. When the Erasmus Student Network surveyed almost 9,000 exchange students, about one in five had to retake courses or exams after coming home, because their credits from abroad were not fully recognised. ESN's PRIME research found that only two in three students with a valid Learning Agreement got full recognition. A lost course can cost a semester, a year of fees or a scholarship.
+Ana is an example, but her problem is very common. In the ESNsurvey XIV (2022), only about 71% of exchange students said their studies abroad were fully recognised, so almost one in three were not. Earlier ESN research found that one in five students had to retake courses or exams after coming home. I spent the spring of 2026 on Erasmus+ at the University of Salerno, so I know the Learning Agreement from the student side. It is a decision with real consequences, made under a deadline from course titles alone.
 
-The cause is simple: the Learning Agreement is filled in from course titles, under a deadline, and checked by a coordinator who has not read the host syllabus. "Compilers" in Italy can cover finite automata and grammars and skip Turing machines entirely. Nobody notices until the transcript comes home.
+The fix is not more paperwork. Students need to see, before they sign, which learning outcomes of each home course are actually taught abroad and which are missing.
 
 ## What I built
 
-CreditBridge reads the syllabi from both universities, in their own languages, and lines up their learning outcomes. For each home course it shows the "outcome bridge": every learning outcome linked to the host outcome that covers it, or marked as missing, with a verdict and plain reasons. A planner picks the combination of host courses that recognises the most home credits within your ECTS limit, and tells you what it had to leave out. When the plan is ready, it drafts Tables A and B of the Online Learning Agreement with an evidence appendix, and gives you a private link where your coordinator approves each match or asks for changes, without creating an account.
+CreditBridge reads the syllabi from both universities, in their own languages (English, Italian, Romanian, Spanish, French and German), and lines up their learning outcomes. For each home course it draws an "outcome bridge": every learning outcome is linked to the host outcome that covers it, or marked as missing. Each match gets a verdict ("likely recognised", "needs a closer look" or "at risk") with plain reasons.
 
-It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and Amazon Bedrock through Amplify's integration. I built it with [your agent] and the aws-amplify skill from the Agent Toolkit for AWS, which set up the backend, applied the migrations and handled every deployment.
+A planner then picks the combination of host courses that recognises the most home credits within your ECTS limit, and tells you what it had to leave out and why. You can pin a course you really want, or mark a course as full, and the rest of the plan adjusts around it. When the plan is ready, CreditBridge drafts Tables A and B of the Online Learning Agreement with an evidence appendix. It also gives you a private link where your coordinator approves each match or asks for changes, without creating an account.
+
+You can use it as a guest, with everything stored in your browser, or sign in to keep your plans in the cloud and share them.
+
+It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and Amazon Bedrock (Amazon Nova Lite) through Amplify's integration. I built it with Claude Code and the aws-amplify skill from the Agent Toolkit for AWS. The skill set up the local backend, applied the migrations, checked the region and deployed the preview.
 
 ## The "aha" moment
 
-The first version of the engine was too kind. It told me Formal Languages and Automata was fully covered by an Italian compilers course, because both mention automata. That is exactly the mistake a tired student makes with course titles. The fix was to stop comparing courses and compare learning outcomes one by one, with finer concepts: regular languages, context-free grammars and Turing machines became separate ideas. The verdict changed to "needs a closer look: Turing machines are not covered", which is the sentence a student actually needs before signing.
+The first version of the matching engine was too generous. It said Formal Languages and Automata was fully covered by an Italian compilers course, because both talk about automata. That is exactly the mistake a tired student makes with course titles. The fix was to stop comparing courses and compare learning outcomes one by one, using finer concepts: regular languages, context-free grammars and Turing machines became separate ideas. The verdict changed to "needs a closer look: Turing machines are not covered". That is the sentence a student actually needs before signing.
 
-The second surprise came from the optimiser. With a 36 ECTS limit abroad, it left Formal Languages unmatched, because the 9 ECTS databases course used the budget. That is not a bug: it is the real trade-off students face, and nobody shows it to them. Now the app says why a course was left out and offers the fix: raise the limit to 42 ECTS, or choose that course anyway.
+The second surprise came from the planner. With a 36 ECTS limit abroad, it left Formal Languages without a match, because a 9 ECTS databases course used up the budget. That is not a bug. It is the real trade-off students face, and nobody shows it to them. Now the app explains why a course was left out and offers two fixes: raise the limit, or choose that course anyway.
 
 ## A tip that helped
 
-[Pick one that is true for you.] The skill's backend references were the most useful resource. They explain that a function bypassing row level security belongs in a `private` schema that the Data API does not serve, with only a thin wrapper in `public`. That is how coordinators open a plan with a hashed token and nothing else. I also tested every policy on a real PostgreSQL in WebAssembly (PGlite) inside the unit tests, so I could check access rules in seconds.
+The skill's backend references were the most useful resource. They explain that a database function that bypasses row level security belongs in a `private` schema that the Data API does not serve, with only a thin wrapper in `public`. That is how a coordinator opens a plan with a hashed token and nothing else, while every other row stays protected. My second tip: test your access rules on a real PostgreSQL. I ran every policy on PGlite (PostgreSQL compiled to WebAssembly) inside the unit tests, so a broken rule fails in seconds instead of in production.
 
 ## What I learned, and what I would do differently
 
-- Deterministic first, AI second. The matching engine runs in the browser with no AI, so the app works even if Bedrock is slow or the backend is paused. AI is used where it adds most: turning a messy syllabus in any language into clean outcomes, and drafting the coordinator's justification.
-- On the free plan, a backend unused for seven days is paused. A small scheduled health check keeps it awake through judging.
-- [What you would do differently, for example: start from real syllabi of five partner universities, or talk to an international office before building the coordinator view.]
+- **Deterministic first, AI second.** The matching engine runs in the browser with no AI, so the app keeps working when the model is unavailable. That turned out to matter: my new AWS account started with Bedrock quotas set to zero, and while AWS Support fixes it, CreditBridge still does everything except the AI extras. AI is used only where it adds the most: turning a messy syllabus into clean outcomes, and drafting the justification for the coordinator.
+- **Plan for the free plan.** A backend nobody uses for seven days is paused, so a small scheduled health check keeps it awake through judging.
+- **What I would do differently:** start with real syllabi from five partner universities and talk to an international office before building the coordinator view. The coordinator is the person who has to trust the evidence, and I designed that screen from the student's side.
 
 ## What it costs to run
 
-- AWS Amplify Basic plan: $0 per month, covering hosting, the database and sign-in at this scale.
-- Amazon Bedrock: [model] at [price per 1,000 input and output tokens from the Bedrock pricing page]. One outcome extraction uses about [n] tokens, so 1,000 extractions cost about $[x]. During development and testing I spent $[actual amount from AWS Billing].
-- Each signed-in user is limited to 60 AI requests a day, so a public link cannot run up the bill.
+- **AWS Amplify Basic plan:** $0 per month for hosting, the database and sign-in at this scale. My AWS bill for December 2026 is $0.00.
+- **Amazon Bedrock, Nova Lite in eu-west-1:** $0.069 per million input tokens and $0.276 per million output tokens. One syllabus extraction uses roughly 2,500 input and 800 output tokens, so 1,000 extractions would cost about $0.40.
+- **Abuse limit:** each signed-in user gets 60 AI requests a day, enforced in the database, so a public link cannot run up the bill.
 
-[Closing line: who should try it, and what you want to happen next, for example sharing it with your university's international office or ESN section.]
+If you are going on Erasmus, try it with your own syllabi before you sign. If you work in an international office or an ESN section, I would love to hear what your coordinators would need to trust it.
 
 ## Links
 

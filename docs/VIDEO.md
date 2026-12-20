@@ -17,22 +17,19 @@ Live app: https://creditbridge.amplify.app
 Code: https://github.com/Ninjutzu24/Creditbridge
 ```
 
-## Script
+## Script (as recorded, about 2:02)
 
-Record at 1920×1080, browser zoom 110%, sample plan freshly loaded. Speak over the screen; show your face for the first ten seconds if you are comfortable. Judges score storytelling here, so start with the person, not the tech.
+The screen is filmed from the live production app; the narration is recorded separately and laid over it. No music.
 
 | Time | Screen | Voice |
 | --- | --- | --- |
-| 0:00 | You, or a photo of you in Salerno [only if real] | "Hi, I'm Andrei, and this is CreditBridge, my entry for the AWS Amplify Your Ideas Competition. [One-sentence true story of your Learning Agreement.] One in five Erasmus students has to retake courses after coming home. I built CreditBridge so you find out before you sign." |
-| 0:15 | Landing page, the bridge drawing itself | "Paste the syllabi from both universities, in their own languages. CreditBridge lines up their learning outcomes." |
-| 0:25 | Open the sample plan, Matches tab | "Here is a Romanian computer science student going to Italy. Five of six home courses have a match. Databases: every outcome covered, likely recognised." |
-| 0:45 | Expand Software Engineering, hover an outcome | "Each line is an outcome. Green is covered, amber partly, red missing. Effort estimation is not taught in Italy, so this one needs a closer look." |
-| 1:05 | Scroll to No match yet | "Formal Languages has no match. Not because nothing fits: the planner hit my 36 ECTS limit. It tells me why, and offers the fix." Click "Raise the limit to 42 ECTS". |
-| 1:20 | Choose other host courses on Design Patterns | "I can override any match, and the rest is re-planned around my choice." |
-| 1:35 | Courses tab, Add a host course, paste an Italian syllabus, Extract outcomes with AI | "Signed in, Amazon Bedrock turns any syllabus into clean English outcomes." |
-| 1:55 | Draft a justification with AI on one match | "And it drafts the paragraph my coordinator needs to approve it." |
-| 2:05 | Learning Agreement tab, then print preview | "Tables A and B, ready for the Online Learning Agreement, with the evidence attached." |
-| 2:15 | Coordinator review tab: create link; private window: approve one match; back: chip "Coordinator approved" | "My coordinator opens a private link, no account needed, and approves each course. I see it instantly." |
-| 2:35 | Architecture diagram from the README for 3 seconds, then the logo | "Built on AWS Amplify Gen 3 with the Amplify skill: Postgres with row level security, Bedrock, all on the free plan. CreditBridge: know before you go." |
-
-Tips: cut every pause; no music (copyright rule); add captions (many judges watch muted).
+| 0:00 | Title card | Hi, I'm Andrei, and this is CreditBridge, my entry for the AWS Amplify Your Ideas Competition. |
+| 0:08 | The problem (ESN statistic) | Almost one in three Erasmus students don't get all their studies recognised back home. The Learning Agreement is signed early, from course titles, and the gaps only show up when the transcript comes home. |
+| 0:23 | Landing page, open the sample plan | CreditBridge reads the syllabi from both universities, in their own languages, and lines up their learning outcomes. |
+| 0:31 | Matches: summary | This sample is a Romanian computer science student going to Italy. Twenty-four of twenty-eight home credits already look recognisable. |
+| 0:42 | Software Engineering outcome bridge | Every line is a learning outcome. Software Engineering covers five of six, but effort estimation isn't taught in Italy. So it needs a closer look, and I know exactly what to ask. |
+| 0:57 | No match yet, raise the limit | Formal Languages has no match yet. Not because nothing fits: the planner hit my thirty-six credit limit abroad, and it tells me why. One click raises the limit, and everything is recognisable. |
+| 1:11 | Courses tab | Courses come straight from the syllabi, in Romanian, English and Italian. I can edit them, or mark a host course as full, and the plan adapts. Signed in, Amazon Bedrock can turn any syllabus into clean outcomes. |
+| 1:27 | Learning Agreement tab | Then it drafts Tables A and B of the Online Learning Agreement, ready to copy, with the evidence attached. |
+| 1:37 | Coordinator review tab | And my coordinator gets a private link to approve each course, without an account. |
+| 1:45 | How it is built, closing | It's built on AWS Amplify Gen 3 with the Amplify skill from the Agent Toolkit: hosting, Postgres with row level security, and Bedrock, all on the free plan. CreditBridge. Know before you sign. |
