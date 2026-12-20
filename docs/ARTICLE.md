@@ -18,7 +18,7 @@ A planner then picks the combination of host courses that recognises the most ho
 
 You can use it as a guest, with everything stored in your browser, or sign in to keep your plans in the cloud and share them.
 
-It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and Amazon Bedrock (Amazon Nova Lite) through Amplify's integration. I built it with Claude Code and the aws-amplify skill from the Agent Toolkit for AWS. The skill set up the local backend, applied the migrations, checked the region and deployed the preview.
+It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and code for Amazon Bedrock (Amazon Nova Lite), which switches on once AWS lifts my new account's quota. I built it with Claude Code and the aws-amplify skill from the Agent Toolkit for AWS. The skill set up the local backend, applied the migrations, checked the region and deployed the preview.
 
 ## The "aha" moment
 
