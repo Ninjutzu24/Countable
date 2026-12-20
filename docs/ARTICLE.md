@@ -49,4 +49,6 @@ If you are going on Erasmus, try it with your own syllabi before you sign. If yo
 - Live app: https://countable.amplify.app
 - Code (MIT licence): https://github.com/Ninjutzu24/Countable
 - Demo video: https://youtu.be/1eaUNlWWNk4
+- Agent Toolkit proof (aws-amplify skill installed and used, with build log): https://github.com/Ninjutzu24/Countable/tree/main/docs/agent-toolkit-proof
+- Notebook: https://github.com/Ninjutzu24/Countable/blob/main/notebooks/countable_engine.ipynb
 - Category: #social-good
