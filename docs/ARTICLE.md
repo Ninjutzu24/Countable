@@ -7,7 +7,11 @@ that is not true for you.
 
 # CreditBridge: know whether your Erasmus courses will count, before you sign
 
-**Category:** #social-good · **Live app:** [URL] · **Code:** [GitHub URL] · **Video:** [URL]
+**Category:** #social-good · **Live app:** [production URL] · **Code:** https://github.com/Ninjutzu24/Creditbridge · **Video:** [YouTube URL]
+
+<!-- The terms require the article to include: (a) overview, why it matters, the problem; (b) an "aha" moment;
+(c) a tip or resource; (d) what you learned and would do differently; (e) running cost; (f) the category;
+(g) links to the live app, the repo and the video. The links line above and the last section cover (f) and (g). -->
 
 ## The problem
 
@@ -46,3 +50,10 @@ The second surprise came from the optimiser. With a 36 ECTS limit abroad, it lef
 - Each signed-in user is limited to 60 AI requests a day, so a public link cannot run up the bill.
 
 [Closing line: who should try it, and what you want to happen next, for example sharing it with your university's international office or ESN section.]
+
+## Links
+
+- Live app: [production URL]
+- Code (MIT licence): https://github.com/Ninjutzu24/Creditbridge
+- Demo video: [YouTube URL]
+- Category: #social-good

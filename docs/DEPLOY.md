@@ -42,7 +42,7 @@ the local stack as the README describes, show me the result, and delete the two 
 users it prints.
 ```
 
-Save `03-local-run.png` (migrations applied) and `04-check-backend-local.png` (all checks passed).
+Save `03-skill-used.png` (the agent loading the skill) and `04-local-backend-checks.png` (migrations applied, all checks passed).
 
 If `local init` changed `amplify.jsonc` (it rewrites comments), keep its version as long as `deploy` and `backend.auth` are unchanged.
 

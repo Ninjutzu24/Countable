@@ -1,21 +1,22 @@
 # Build log
 
-How CreditBridge was built, and where the aws-amplify skill was used. Fill in the dates and
-replace the bracketed notes with what actually happened in your sessions.
+How CreditBridge was built, and where the aws-amplify skill was used. The agent was Claude Code
+(Opus 5.5) on Windows, with the aws-amplify skill (v3) installed through the AWS Agent Toolkit.
 
 | Date | Step | Tool | Evidence |
 | --- | --- | --- | --- |
 | 2026-12-12 | Researched the problem (ESN recognition surveys), designed the app, wrote the matching engine, migrations with RLS, the Next.js pages and tests | Claude, reading the aws-amplify skill's references (Gen 3 backend, migrations, SDK, Bedrock integration) | git history |
-| [date] | Installed the skill with `aws agent-toolkit add-skill --skill-name aws-amplify` | AWS CLI | 01-install-skill.png, 02-skill-loaded.png |
-| [date] | Local backend: `local init --type fullstack`, `local run`, migrations applied, `local db lint`, backend checks | [your agent] + aws-amplify skill | 03, 04 |
-| [date] | Deployed to preview | [your agent] + aws-amplify skill | 05 |
-| [date] | Connected the Bedrock integration | [your agent] + aws-amplify skill | 06 |
-| [date] | Deployed to production | [your agent] + aws-amplify skill | 07 |
+| 2026-12-12 | Installed the skill with `aws agent-toolkit add-skill --skill-name aws-amplify` (aws-amplify v3 for Claude Code) | AWS CLI 2.43.7 | 01-install-skill.png, 02-skill-loaded.png |
+| 2026-12-12 | Local backend: `local init --type fullstack` (kept the existing config and migrations), `local run`, 3 migrations applied, `local db lint` clean, 14 of 14 backend checks passed | Claude Code + aws-amplify skill | 03-skill-used.png, 04-local-backend-checks.png |
+| 2026-12-12 | Deployed to preview in eu-west-1 (the skill's region check found Amplify Gen 3 is not offered in eu-central-1); backend READY, 14 of 14 checks passed against preview | Claude Code + aws-amplify skill | 05-deploy-preview.png |
+| [date] | Connected the Bedrock integration | Claude Code + aws-amplify skill | 06-bedrock.png |
+| [date] | Deployed to production | Claude Code + aws-amplify skill | 07-deploy-production.png |
 
 ## What the skill changed
 
-[Write two or three things the skill told your agent that you would otherwise have got
-wrong. Examples from building this app: owner columns are `text` with `default auth.uid()`;
-a function that bypasses RLS belongs in a `private` schema the Data API does not serve;
-the Bedrock provider needs `fromNodeProviderChain()` and the inference-profile id; the free
-plan pauses an idle backend after 7 days.]
+- **Region.** The first deploy targeted eu-central-1. Following the skill, the agent checked availability, found Amplify Gen 3 is not offered there, and asked which EU region to use instead of failing halfway (eu-west-1, Ireland).
+- **Keeping my work.** The skill's local setup reference says `local init` keeps an existing `amplify.jsonc` and migrations unless `--force` is passed, so the agent initialised the backend without overwriting the hand-written RLS migrations.
+- **Access rules.** The skill's backend references shaped the schema: owner columns are `text` with `default auth.uid()`, every table has RLS, and the token-checked review functions that bypass RLS live in a `private` schema the Data API does not serve, with thin wrappers in `public`.
+- **Staying live.** The skill notes that the free plan pauses a backend unused for 7 days, which is why the repo has a keep-alive workflow for the judging weeks.
+
+[Add one or two things in your own words: what surprised you while working with the agent.]
