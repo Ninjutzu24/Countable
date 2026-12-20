@@ -7,7 +7,7 @@ that is not true for you.
 
 # CreditBridge: know whether your Erasmus courses will count, before you sign
 
-**Category:** #social-good · **Live app:** [production URL] · **Code:** https://github.com/Ninjutzu24/Creditbridge · **Video:** [YouTube URL]
+**Category:** #social-good · **Live app:** https://creditbridge.amplify.app · **Code:** https://github.com/Ninjutzu24/Creditbridge · **Video:** [YouTube URL]
 
 <!-- The terms require the article to include: (a) overview, why it matters, the problem; (b) an "aha" moment;
 (c) a tip or resource; (d) what you learned and would do differently; (e) running cost; (f) the category;
@@ -53,7 +53,7 @@ The second surprise came from the optimiser. With a 36 ECTS limit abroad, it lef
 
 ## Links
 
-- Live app: [production URL]
+- Live app: https://creditbridge.amplify.app
 - Code (MIT licence): https://github.com/Ninjutzu24/Creditbridge
 - Demo video: [YouTube URL]
 - Category: #social-good

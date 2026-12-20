@@ -9,8 +9,8 @@ How CreditBridge was built, and where the aws-amplify skill was used. The agent 
 | 2026-12-12 | Installed the skill with `aws agent-toolkit add-skill --skill-name aws-amplify` (aws-amplify v3 for Claude Code) | AWS CLI 2.43.7 | 01-install-skill.png, 02-skill-loaded.png |
 | 2026-12-12 | Local backend: `local init --type fullstack` (kept the existing config and migrations), `local run`, 3 migrations applied, `local db lint` clean, 14 of 14 backend checks passed | Claude Code + aws-amplify skill | 03-skill-used.png, 04-local-backend-checks.png |
 | 2026-12-12 | Deployed to preview in eu-west-1 (the skill's region check found Amplify Gen 3 is not offered in eu-central-1); backend READY, 14 of 14 checks passed against preview | Claude Code + aws-amplify skill | 05-deploy-preview.png |
-| [date] | Connected the Bedrock integration | Claude Code + aws-amplify skill | 06-bedrock.png |
-| [date] | Deployed to production | Claude Code + aws-amplify skill | 07-deploy-production.png |
+| 2026-12-12 to now | Bedrock: the account's Nova Lite quotas were provisioned at 0 (Service Quotas shows 0 against defaults of 400 requests/min and 5.76B tokens/day), so every call returns ThrottlingException. Opened an AWS Support case; the app runs with AI off until the quota is fixed, because matching never depends on the model | AWS console, Support | 06-bedrock.png (to add) |
+| 2026-12-20 | Deployed to production from the Amplify Gen 3 console (zip of the repo at commit 51a12e7, source build with the same amplify.jsonc); migrations applied, /api/health reports database ok. Live at https://creditbridge.amplify.app | Amplify Gen 3 console | 07-deploy-production.png |
 
 ## What the skill changed
 

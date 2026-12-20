@@ -1,8 +1,8 @@
 # On the Amplify free plan, a backend that nobody uses for 7 days is paused, and a paused
 # backend serves no requests until `aws amplifygen3 backend resume`. This workflow calls the
 # app's health route every two days; the route runs one small database query, so the backend
-# counts as used. Set the repository variable APP_URL to the production URL
-# (Settings > Secrets and variables > Actions > Variables).
+# counts as used. It pings production and preview; the repository variable APP_URL can add
+# one more URL (Settings > Secrets and variables > Actions > Variables).
 name: Keep the backend awake
 
 on:
@@ -15,13 +15,18 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    if: ${{ vars.APP_URL != '' }}
     steps:
-      - name: Call /api/health
+      - name: Call /api/health on every environment
+        env:
+          EXTRA_URL: ${{ vars.APP_URL }}
         run: |
-          code=$(curl -s -o body.json -w '%{http_code}' --max-time 60 "${{ vars.APP_URL }}/api/health")
-          cat body.json; echo
-          if [ "$code" != "200" ]; then
-            echo "::error::Health check returned $code. If the backend is paused, run: aws amplifygen3 backend resume --app creditbridge"
-            exit 1
-          fi
+          failed=0
+          for url in https://creditbridge.amplify.app https://preview-exof--creditbridge.amplify.app $EXTRA_URL; do
+            code=$(curl -s -o body.json -w '%{http_code}' --max-time 60 "$url/api/health")
+            echo "$url -> $code $(cat body.json)"
+            if [ "$code" != "200" ]; then
+              echo "::error::$url returned $code. If the backend is paused, run: aws amplifygen3 backend resume --app creditbridge"
+              failed=1
+            fi
+          done
+          exit $failed

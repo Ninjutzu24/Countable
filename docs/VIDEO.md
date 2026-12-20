@@ -13,7 +13,7 @@ Suggested description:
 ```
 #AWSAmplifyCompetition
 CreditBridge checks whether your Erasmus courses will be recognised back home, learning outcome by learning outcome, before you sign the Learning Agreement. Built on AWS Amplify Gen 3 with the Amplify skill from the AWS Agent Toolkit.
-Live app: <production URL>
+Live app: https://creditbridge.amplify.app
 Code: https://github.com/Ninjutzu24/Creditbridge
 ```
 
