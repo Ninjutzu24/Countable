@@ -3,6 +3,7 @@
 **Will your Erasmus courses count back home?** Countable compares the courses you plan to take abroad with the ones they must replace at home, learning outcome by learning outcome, before you sign the Learning Agreement.
 
 - **Live app:** https://countable.amplify.app (production, AWS Amplify Gen 3, eu-west-1)
+- **Notebook:** [notebooks/countable_engine.ipynb](notebooks/countable_engine.ipynb) runs the real matching engine on the sample plan: outcome-by-outcome coverage, the ECTS trade-off curve, and re-planning when a course is full.
 - **Demo video:** _add the link here_
 - **Article:** _add the Builder Center link here_
 - Built for the AWS **Amplify Your Ideas** hackathon, category `#social-good`, on **AWS Amplify Gen 3** with the **aws-amplify skill** from the Agent Toolkit for AWS ([proof](docs/agent-toolkit-proof/)).
