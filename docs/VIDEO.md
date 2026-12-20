@@ -29,7 +29,7 @@ The screen is filmed from the live production app; the narration is recorded sep
 | 0:31 | Matches: summary | This sample is a Romanian computer science student going to Italy. Twenty-four of twenty-eight home credits already look recognisable. |
 | 0:42 | Software Engineering outcome map | Every line is a learning outcome. Software Engineering covers five of six, but effort estimation isn't taught in Italy. So it needs a closer look, and I know exactly what to ask. |
 | 0:57 | No match yet, raise the limit | Formal Languages has no match yet. Not because nothing fits: the planner hit my thirty-six credit limit abroad, and it tells me why. One click raises the limit, and everything is recognisable. |
-| 1:11 | Courses tab | Courses come straight from the syllabi, in Romanian, English and Italian. I can edit them, or mark a host course as full, and the plan adapts. Signed in, Amazon Bedrock can turn any syllabus into clean outcomes. |
+| 1:11 | Courses tab | Courses come straight from the syllabi, in Romanian, English and Italian. I can edit them, or mark a host course as full, and the plan adapts. No account needed: it all runs in the browser. |
 | 1:27 | Learning Agreement tab | Then it drafts Tables A and B of the Online Learning Agreement, ready to copy, with the evidence attached. |
 | 1:37 | Coordinator review tab | And my coordinator gets a private link to approve each course, without an account. |
-| 1:45 | How it is built, closing | It's built on AWS Amplify Gen 3 with the Amplify skill from the Agent Toolkit: hosting, Postgres with row level security, and Bedrock, all on the free plan. Countable. Know before you sign. |
+| 1:45 | How it is built, closing | It's built on AWS Amplify Gen 3 with the Amplify skill from the Agent Toolkit: hosting, Postgres with row level security and sign-in, all on the free plan. Countable. Know before you sign. |
