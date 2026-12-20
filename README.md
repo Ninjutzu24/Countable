@@ -8,7 +8,7 @@
 - **Article:** _add the Builder Center link here_
 - Built for the AWS **Amplify Your Ideas** hackathon, category `#social-good`, on **AWS Amplify Gen 3** with the **aws-amplify skill** from the Agent Toolkit for AWS ([proof](docs/agent-toolkit-proof/)).
 
-![The outcome map](docs/screenshots/outcomes.png)
+![Countable on desktop and phone](docs/screenshots/hero.jpg)
 
 ## The problem
 
@@ -28,6 +28,16 @@ Most of these failures are visible in the syllabi before departure. Countable ma
 6. **AI help (signed-in users).** Amazon Bedrock rewrites a syllabus in any language as clean English learning outcomes, and drafts the justification paragraph a coordinator needs. AI is optional: the matching engine is deterministic and runs in the browser. On the live app AI is currently off, because the new AWS account's Bedrock quotas are still at zero (AWS Support case open).
 
 No account is needed to try it: a plan lives in your browser until you save it to an account.
+
+## Screens
+
+![Every learning outcome, matched or missing](docs/screenshots/outcomes.jpg)
+
+![A planner that explains its trade-offs](docs/screenshots/planner.jpg)
+
+![A Learning Agreement draft, ready to copy](docs/screenshots/agreement.jpg)
+
+![Works on a phone, no account needed](docs/screenshots/mobile.jpg)
 
 ## Architecture
 
