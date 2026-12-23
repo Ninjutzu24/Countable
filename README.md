@@ -25,7 +25,7 @@ Most of these failures are visible in the syllabi before departure. Countable ma
 3. **Trade-offs.** The planner chooses the combination that recognises the most home credits within your ECTS limit abroad, never using one host course twice, and tells you what it had to leave out and why ("over your 36 ECTS limit", "already used for Databases"), with one-click fixes. You can override any match; the rest is re-planned around your choice.
 4. **Learning Agreement.** Tables A and B in the shape of the Online Learning Agreement, ready to copy, plus an evidence appendix to print or save as PDF.
 5. **Coordinator review.** A private link lets the coordinator read the plan and approve each match or ask for changes, without an account. The student sees every decision next to the course.
-6. **AI help (signed-in users).** Amazon Bedrock rewrites a syllabus in any language as clean English learning outcomes, and drafts the justification paragraph a coordinator needs. AI is optional: the matching engine is deterministic and runs in the browser. On the live app AI is currently off, because the new AWS account's Bedrock quotas are still at zero (AWS Support case open).
+6. **AI help (signed-in users).** Amazon Bedrock rewrites a syllabus in any language as clean English learning outcomes, and drafts the justification paragraph a coordinator needs. AI is optional: the matching engine is deterministic and runs in the browser. On the live app AI is currently off: the new AWS account's Bedrock quotas are at zero and AWS Support could not raise them, so the request is with the AWS Sales team.
 
 No account is needed to try it: a plan lives in your browser until you save it to an account.
 

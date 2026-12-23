@@ -18,7 +18,7 @@ A planner then picks the combination of host courses that recognises the most ho
 
 You can use it as a guest, with everything stored in your browser, or sign in to keep your plans in the cloud and share them.
 
-It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and code for Amazon Bedrock (Amazon Nova Lite), which switches on once AWS lifts my new account's quota. I built it with Claude Code and the aws-amplify skill from the Agent Toolkit for AWS. The skill set up the local backend, applied the migrations, checked the region and deployed the preview.
+It runs on AWS Amplify Gen 3: Next.js hosting, a managed PostgreSQL backend with sign-in and row level security, and code for Amazon Bedrock (Amazon Nova Lite), which stays switched off on the live app for now (see below). I built it with Claude Code and the aws-amplify skill from the Agent Toolkit for AWS. The skill set up the local backend, applied the migrations, checked the region and deployed the preview.
 
 ## The "aha" moment
 
@@ -32,7 +32,7 @@ The skill's backend references were the most useful resource. They explain that 
 
 ## What I learned, and what I would do differently
 
-- **Deterministic first, AI second.** The matching engine runs in the browser with no AI, so the app keeps working when the model is unavailable. That turned out to matter: my new AWS account started with Bedrock quotas set to zero, and while AWS Support fixes it, Countable still does everything except the AI extras. AI is used only where it adds the most: turning a messy syllabus into clean outcomes, and drafting the justification for the coordinator.
+- **Deterministic first, AI second.** The matching engine runs in the browser with no AI, so the app keeps working when the model is unavailable. That turned out to matter: my new AWS account started with every Bedrock quota set to zero, and AWS Support could not raise it (they referred me to the Sales team), so on the live app the AI extras are off. Countable still does everything else, because nothing depends on them. AI is used only where it adds the most: turning a messy syllabus into clean outcomes, and drafting the justification for the coordinator.
 - **Plan for the free plan.** A backend nobody uses for seven days is paused, so a small scheduled health check keeps it awake through judging.
 - **What I would do differently:** start with real syllabi from five partner universities and talk to an international office before building the coordinator view. The coordinator is the person who has to trust the evidence, and I designed that screen from the student's side.
 
